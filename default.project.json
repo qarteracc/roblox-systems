@@ -1,0 +1,44 @@
+{
+  "name": "Portfolio1",
+  "servePlaceIds": [
+    134456483139010
+  ],
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Remotes": {
+        "$className": "Folder",
+        "Punch": {
+          "$className": "RemoteEvent"
+        },
+        "Block": {
+          "$className": "RemoteEvent"
+        },
+        "Run": {
+          "$className": "RemoteEvent"
+        },
+        "Dash": {
+          "$className": "RemoteEvent"
+        },
+        "Effect": {
+          "$className": "RemoteEvent"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
+    }
+  }
+}

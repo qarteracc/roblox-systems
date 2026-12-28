@@ -1,0 +1,8 @@
+# Only the game scripts go on GitHub. The rest stays on my computer.
+/*
+!/.gitignore
+!/README.md
+!/default.project.json
+!/docs/
+!/src/
+!/tests/
