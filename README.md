@@ -18,4 +18,4 @@ Point at something and it turns red. Click it and it floats away.
 
 Collect coins and buy pets that follow you around. Everything saves.
 
-[![The shop menu with a dragon equipped](pet-shop/pet-shop.jpg)](pet-shop)
+[![The shop menu](pet-shop/pet-shop.jpg)](pet-shop)

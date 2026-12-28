@@ -13,9 +13,8 @@ local player = Players.LocalPlayer
 local gui = player:WaitForChild("PlayerGui"):WaitForChild("PetShop") :: any
 local window = gui:WaitForChild("Window")
 
-local GREEN = Color3.fromRGB(62, 190, 98)
-local BLUE = Color3.fromRGB(64, 140, 240)
-local GREY = Color3.fromRGB(95, 99, 125)
+local GREEN = Color3.fromRGB(36, 104, 76)
+local DARK = Color3.fromRGB(20, 0, 0)
 
 local cards: { [string]: any } = {}
 local showingMyPets = false
@@ -30,21 +29,25 @@ local function refresh()
 		local button = card.Button
 		if name == equipped then
 			button.Text = "Unequip"
-			button.BackgroundColor3 = GREY
+			button.BackgroundColor3 = DARK
+			card.Info.Text = "Following you"
 		elseif owned then
 			button.Text = "Equip"
-			button.BackgroundColor3 = BLUE
+			button.BackgroundColor3 = GREEN
+			card.Info.Text = "Owned"
 		else
-			button.Text = `{Config.Pets[name]} coins`
-			button.BackgroundColor3 = if ShopRules.canBuy(coins, Config.Pets[name], owned) then GREEN else GREY
+			button.Text = "Buy"
+			button.BackgroundColor3 = if ShopRules.canBuy(coins, Config.Pets[name], owned) then GREEN else DARK
+			card.Info.Text = "Not owned"
 		end
+		card.Price.Visible = not owned
 		card.Visible = owned or not showingMyPets
 		petsOwned += if owned then 1 else 0
 	end
 
-	gui.Coins.Amount.Text = tostring(coins)
-	window.ShopTab.BackgroundColor3 = if showingMyPets then GREY else BLUE
-	window.PetsTab.BackgroundColor3 = if showingMyPets then BLUE else GREY
+	gui.Side.Coins.Amount.Text = tostring(coins)
+	window.ShopTab.TextTransparency = if showingMyPets then 0.5 else 0
+	window.PetsTab.TextTransparency = if showingMyPets then 0 else 0.5
 	window.Empty.Visible = showingMyPets and petsOwned == 0
 end
 
@@ -53,6 +56,7 @@ local function makeCard(name: string, price: number)
 	card.Name = name
 	card.LayoutOrder = price
 	card.Title.Text = name
+	card.Price.Amount.Text = tostring(price)
 
 	-- A camera in front of a copy of the pet makes the picture.
 	local pet = pictures:WaitForChild(name):Clone()
@@ -70,7 +74,7 @@ local function makeCard(name: string, price: number)
 		local remote = if owned then folder.Equip else folder.Buy
 		remote:FireServer(name)
 	end)
-	card.Parent = window.Grid
+	card.Parent = window.List
 	cards[name] = card
 end
 
@@ -78,26 +82,48 @@ for name, price in Config.Pets do
 	makeCard(name, price)
 end
 
-gui.OpenButton.Activated:Connect(function()
-	window.Visible = not window.Visible
+local function open(myPets: boolean)
+	showingMyPets = myPets
+	window.Visible = true
+	refresh()
+end
+
+-- The buttons on the left also close the menu if it's already on that page.
+gui.Side.ShopButton.Activated:Connect(function()
+	if window.Visible and not showingMyPets then
+		window.Visible = false
+	else
+		open(false)
+	end
+end)
+gui.Side.PetsButton.Activated:Connect(function()
+	if window.Visible and showingMyPets then
+		window.Visible = false
+	else
+		open(true)
+	end
 end)
 window.CloseButton.Activated:Connect(function()
 	window.Visible = false
 end)
 window.ShopTab.Activated:Connect(function()
-	showingMyPets = false
-	refresh()
+	open(false)
 end)
 window.PetsTab.Activated:Connect(function()
-	showingMyPets = true
-	refresh()
+	open(true)
 end)
 
--- Makes the window smaller on small screens.
+-- On small screens everything shrinks a bit, then the window gets shorter and you scroll more.
+local WIDTH, HEIGHT = 860, 540
+local CLOSE_HEIGHT = 56 -- the X sits above the window
+local SMALLEST = 0.7 -- any smaller and the text is hard to read
+
 local function fitScreen()
 	local space = gui.AbsoluteSize - Vector2.new(24, 24)
-	local size = window.Size
-	window.Scale.Scale = math.min(1, space.X / size.X.Offset, space.Y / size.Y.Offset)
+	local scale = math.min(1, space.X / WIDTH, math.max(space.Y / (HEIGHT + CLOSE_HEIGHT), SMALLEST))
+	window.Scale.Scale = scale
+	gui.Side.Scale.Scale = scale
+	window.Size = UDim2.fromOffset(WIDTH, math.min(HEIGHT, space.Y / scale - CLOSE_HEIGHT))
 end
 gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fitScreen)
 fitScreen()
