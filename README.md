@@ -13,3 +13,9 @@ R6 fighting in the style of The Strongest Battlegrounds: combo, downslam, dashes
 Point at something and it turns red. Click it and it floats away.
 
 [![The house floating away](click-to-delete/click-to-delete.jpg)](click-to-delete)
+
+## [Pet shop](pet-shop)
+
+Collect coins and buy pets that follow you around. Everything saves.
+
+[![The shop menu with a dragon equipped](pet-shop/pet-shop.jpg)](pet-shop)

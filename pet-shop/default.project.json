@@ -1,0 +1,42 @@
+{
+  "name": "PetShop",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "PetShop": {
+        "$className": "Folder",
+        "$ignoreUnknownInstances": true,
+        "Config": {
+          "$path": "Config.luau"
+        },
+        "ShopRules": {
+          "$path": "ShopRules.luau"
+        },
+        "Buy": {
+          "$className": "RemoteEvent"
+        },
+        "Equip": {
+          "$className": "RemoteEvent"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "PetShop": {
+        "$path": "PetShop.server.luau",
+        "PlayerData": {
+          "$path": "PlayerData.luau"
+        }
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "ShopMenu": {
+          "$path": "ShopMenu.client.luau"
+        },
+        "PetFollow": {
+          "$path": "PetFollow.client.luau"
+        }
+      }
+    }
+  }
+}
