@@ -1,0 +1,29 @@
+{
+  "name": "LaserCat",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "LaserCat": {
+        "$className": "Folder",
+        "Config": {
+          "$path": "Config.luau"
+        },
+        "Aim": {
+          "$className": "UnreliableRemoteEvent"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "LaserCat": {
+        "$path": "LaserCat.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "LaserCat": {
+          "$path": "LaserCat.client.luau"
+        }
+      }
+    }
+  }
+}
