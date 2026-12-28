@@ -2,7 +2,7 @@
 
 Point at something and it turns red. Click it and it shoots up and fades away.
 
-![The house floating away](../docs/click-to-delete.jpg)
+![The house floating away](click-to-delete.jpg)
 
 ## How it works
 

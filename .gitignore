@@ -2,8 +2,5 @@
 /*
 !/.gitignore
 !/README.md
-!/default.project.json
-!/docs/
+!/combat/
 !/click-to-delete/
-!/src/
-!/tests/
