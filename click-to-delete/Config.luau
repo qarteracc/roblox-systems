@@ -1,0 +1,23 @@
+--!strict
+-- Every number you might want to change. Give any Model the "Deletable" tag to make it clickable.
+
+local Config = {}
+
+Config.Range = 300 -- how far away you can delete from, in studs
+Config.Cooldown = 0.1 -- shortest time between two deletes, in seconds
+
+Config.RiseHeight = 30 -- studs it jumps up
+Config.RiseTime = 0.5 -- seconds the jump takes
+Config.FadeTime = 1 -- seconds until it is fully gone
+
+Config.SoundId = "rbxassetid://9119227893" -- whoosh by Pro Sound Effects, from the Creator Store
+
+-- The player's computer and the server both use this, so they always agree.
+function Config.canDelete(character: Model?, object: Instance): boolean
+	if not character or not object:IsA("Model") or not object:HasTag("Deletable") then
+		return false
+	end
+	return (character:GetPivot().Position - object:GetPivot().Position).Magnitude <= Config.Range
+end
+
+return Config

@@ -1,0 +1,47 @@
+{
+  "name": "ClickToDelete",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "ClickToDelete": {
+        "$className": "Folder",
+        "Config": {
+          "$path": "Config.luau"
+        },
+        "DeleteObject": {
+          "$className": "RemoteEvent"
+        },
+        "Input": {
+          "$className": "InputContext",
+          "Delete": {
+            "$className": "InputAction",
+            "MouseLeftButton": {
+              "$className": "InputBinding",
+              "$properties": {
+                "KeyCode": "MouseLeftButton"
+              }
+            },
+            "ButtonR2": {
+              "$className": "InputBinding",
+              "$properties": {
+                "KeyCode": "ButtonR2"
+              }
+            }
+          }
+        }
+      }
+    },
+    "ServerScriptService": {
+      "ClickToDelete": {
+        "$path": "ClickToDelete.server.luau"
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "ClickToDelete": {
+          "$path": "ClickToDelete.client.luau"
+        }
+      }
+    }
+  }
+}

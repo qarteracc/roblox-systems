@@ -41,6 +41,10 @@ Effects, sounds and dash movement run on the player's side, so they feel instant
 
 Tests run with [Lune](https://github.com/lune-org/lune): `lune run tests/rules` and `lune run tests/moves`.
 
+## Other systems
+
+- [Click to delete](click-to-delete): point at anything, click it, and it floats away.
+
 ## Credits
 
 - The animations are based on The Strongest Battlegrounds and other clips, remade in Blender. The block and hurt animations come from an animation pack.
