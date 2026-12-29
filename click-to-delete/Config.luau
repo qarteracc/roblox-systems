@@ -3,11 +3,11 @@
 
 local Config = {}
 
-Config.Range = 300 -- how far away you can delete from, in studs
-Config.Cooldown = 0.1 -- shortest time between two deletes, in seconds
+Config.Range = 300 -- how far away you can delete from (studs)
+Config.Cooldown = 0.1 -- cooldown between two deletes (seconds)
 
-Config.RiseHeight = 30 -- studs it jumps up
-Config.RiseTime = 0.5 -- seconds the jump takes
+Config.RiseHeight = 30 -- studs it rises before didapearing conpletly
+Config.RiseTime = 0.5 -- seconds the rise takes
 Config.FadeTime = 1 -- seconds until it is fully gone
 
 Config.SoundId = "rbxassetid://9119227893" -- whoosh by Pro Sound Effects, from the Creator Store
