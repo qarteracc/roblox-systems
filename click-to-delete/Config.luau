@@ -15,7 +15,7 @@ Config.SoundId = "rbxassetid://9119227893" -- whoosh sound from Creator Store
 -- Checks if a player can delete an object. Client runs canDelete first then thr server runs it after
 -- ? used because player could be respawning therefore their body wouldnt exist (nil)
 function Config.canDelete(character: Model?, object: Instance): boolean
--- Used instance for ovject because we might click on a part like the duck's nose but the full thing is a model
+-- Used instance for object because we might click on a part like the duck's nose but the full thing is a model
 	if not character or not object:IsA("Model") or not object:HasTag("Deletable") then
 		return false
 	end
