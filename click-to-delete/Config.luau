@@ -10,7 +10,7 @@ Config.RiseHeight = 30 -- studs it rises before didapearing conpletly
 Config.RiseTime = 0.5 -- seconds the rise takes
 Config.FadeTime = 1 -- seconds until it is fully gone
 
-Config.SoundId = "rbxassetid://9119227893" -- whoosh by Pro Sound Effects, from the Creator Store
+Config.SoundId = "rbxassetid://9119227893" -- whoosh sound from Creator Store
 
 -- Checks if a player can delete an object. Client runs canDelete first then thr server runs it after
 -- ? used because player could be respawning therefore their body wouldnt exist (nil)
