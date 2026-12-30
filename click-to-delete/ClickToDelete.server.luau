@@ -4,6 +4,7 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+-- If ClickToDelete is still loading and code tries to use it before it's there, the script crashes.
 local folder = ReplicatedStorage:WaitForChild("ClickToDelete")
 local Config = require(folder.Config)
 local deleteRemote = folder.DeleteObject :: RemoteEvent
